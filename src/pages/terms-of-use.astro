@@ -1,0 +1,154 @@
+---
+// src/pages/terms-of-use.astro
+import MainLayout from "../layouts/MainLayout.astro";
+
+const lastUpdated = "14 November 2026";
+const email = "info@planeview.co.za";
+
+const sections = [
+  {
+    id: "about-us",
+    title: "About us",
+    body: [
+      `This website is operated by Plane View Collective (Pty) Ltd, registration number 2026/105549/07, of 75 18th Avenue, Boston, Cape Town, 7530, South Africa. You can reach us at <a href="mailto:${email}">${email}</a>.`,
+    ],
+  },
+  {
+    id: "acceptance",
+    title: "Acceptance",
+    body: [
+      `By using this website you agree to these terms and to our <a href="/privacy-policy">Privacy Policy</a>. If you do not agree, please do not use the site.`,
+    ],
+  },
+  {
+    id: "what-this-website-is",
+    title: "What this website is",
+    body: [
+      "This website describes our services and showcases our work. It does not form a contract for services. Any work we do for you will be governed by a separate written proposal, quote or agreement that you and we have both accepted.",
+    ],
+  },
+  {
+    id: "pricing-and-information",
+    title: "Pricing and information",
+    body: [
+      "Prices, packages and timelines shown on this website are indicative only and may change. They are not a binding offer until we confirm them in a written quote or agreement. We try to keep the information on the site accurate and up to date, but we do not guarantee that it is complete or error-free, and it is not professional advice.",
+    ],
+  },
+  {
+    id: "intellectual-property",
+    title: "Intellectual property",
+    body: [
+      "The content on this website, including the text, designs, logos, graphics and code that we created, belongs to Plane View Collective or its licensors and is protected by copyright and other laws. You may view the site and share links to it. You may not copy, reproduce, modify or distribute our content for commercial purposes without our written permission.",
+    ],
+  },
+  {
+    id: "client-work",
+    title: "Client work and third-party material",
+    body: [
+      "Our portfolio shows work we did for clients, shown with their permission. Client names, logos and brand materials remain the property of those clients. Nothing here gives you any right to use them.",
+    ],
+  },
+  {
+    id: "acceptable-use",
+    title: "Acceptable use",
+    body: [
+      "You agree not to misuse the website, including by trying to gain unauthorised access to it, interfering with its operation, introducing malicious code, or using it to send us spam or unlawful content.",
+    ],
+  },
+  {
+    id: "links",
+    title: "Links to other websites",
+    body: [
+      "This website may link to third-party websites and social media pages. We do not control them and are not responsible for their content or practices.",
+    ],
+  },
+  {
+    id: "liability",
+    title: "Disclaimer and limitation of liability",
+    body: [
+      "The website is provided “as is” and “as available”. To the fullest extent the law allows, we are not liable for any loss or damage that results from your use of, or inability to use, the website or from relying on its content. Nothing in these terms limits any liability that cannot be limited under South African law, including under the Consumer Protection Act 68 of 2008 where it applies to you.",
+    ],
+  },
+  {
+    id: "changes",
+    title: "Changes",
+    body: [
+      "We may update the website and these terms at any time. The “last updated” date shows the current version. Continuing to use the site after a change means you accept the updated terms.",
+    ],
+  },
+  {
+    id: "governing-law",
+    title: "Governing law",
+    body: [
+      "These terms are governed by the laws of the Republic of South Africa. Any dispute will be subject to the jurisdiction of the South African courts, including the Western Cape Division of the High Court or any magistrate’s court with jurisdiction.",
+    ],
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    body: [
+      `Questions about these terms can be sent to <a href="mailto:${email}">${email}</a>.`,
+    ],
+  },
+];
+---
+
+<MainLayout title="Terms of use | Plane View Collective">
+  <main class="legal">
+    <header>
+      <h1>Terms of use</h1>
+      <p class="updated">Last updated: <time datetime="2026-11-14">{lastUpdated}</time></p>
+    </header>
+
+    {
+      sections.map((s, i) => (
+        <section id={s.id} aria-labelledby={`${s.id}-h`}>
+          <h2 id={`${s.id}-h`}>
+            {i + 1}. {s.title}
+          </h2>
+          {s.body.map((p) => (
+            <p set:html={p} />
+          ))}
+        </section>
+      ))
+    }
+  </main>
+</MainLayout>
+
+<style>
+  .legal {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 5rem;
+    line-height: 1.65;
+  }
+  .legal header {
+    border-bottom: 1px solid currentColor;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+  }
+  .legal h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.15;
+    margin: 0 0 0.5rem;
+  }
+  .legal .updated {
+    opacity: 0.7;
+    margin: 0;
+  }
+  .legal section {
+    margin-bottom: 2rem;
+  }
+  .legal h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+  }
+  .legal p {
+    margin: 0 0 1rem;
+  }
+  /* set:html content isn't scoped, so target links globally inside .legal */
+  .legal :global(a) {
+    text-underline-offset: 0.15em;
+  }
+</style>
